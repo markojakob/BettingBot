@@ -22,7 +22,6 @@ public class Bot {
     private static final int HIGH_COMMENTCOUNT_THRESHOLD = 10_000;
     private static final int HIGH_COMMENTCOUNT_BID_BONUS = 5;
 
-    private static final int SUBSCRIBED_BONUS = 50;
 
     public static void main(String[] args) throws Exception {
 
@@ -44,9 +43,7 @@ public class Bot {
             int maxBid = BASE_MAX_BID;
 
 
-            if (line.contains("viewer.subscribed=Y")) {
-                startBid += SUBSCRIBED_BONUS;
-            }
+
             // Increase bid if video category matches
             if (line.contains("video.category=" + CATEGORY)) {
                 startBid = MATCH_CATEGORY_START_BID;
